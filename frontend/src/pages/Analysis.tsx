@@ -182,7 +182,7 @@ export function Analysis() {
                   Avg Infrastructure
                 </p>
                 <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
-                  {summary?.averageInfrastructureScore?.toFixed(1) || '0.0'}
+                  {summary?.averageInfrastructureScore?.toFixed(2) || '0.00'}
                 </p>
               </div>
               <Building2 className="h-8 w-8 text-green-500" />
@@ -198,7 +198,7 @@ export function Analysis() {
                   Avg Satisfaction
                 </p>
                 <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
-                  {summary?.averageSatisfaction?.toFixed(1) || '0.0'}
+                  {summary?.averageSatisfaction?.toFixed(2) || '0.00'}
                 </p>
               </div>
               <TrendingUp className="h-8 w-8 text-purple-500" />
@@ -363,8 +363,8 @@ export function Analysis() {
             <ResponsiveContainer width="100%" height={400}>
               <ScatterChart data={barriersData}>
                 <CartesianGrid />
-                <XAxis dataKey="financial" name="Financial" />
-                <YAxis dataKey="technical" name="Technical" />
+                <XAxis type="number" dataKey="financial" name="Financial" domain={[1, 5]} />
+                <YAxis type="number" dataKey="technical" name="Technical" domain={[1, 5]} />
                 <Tooltip cursor={{ strokeDasharray: '3 3' }} />
                 <Scatter name="Barriers" data={barriersData} fill="#8884d8" />
               </ScatterChart>
@@ -382,8 +382,8 @@ export function Analysis() {
             <ResponsiveContainer width="100%" height={400}>
               <ScatterChart data={correlationData}>
                 <CartesianGrid />
-                <XAxis dataKey="infrastructure" name="Infrastructure Score" />
-                <YAxis dataKey="satisfaction" name="Satisfaction Score" />
+                <XAxis type="number" dataKey="infrastructure" name="Infrastructure Score" domain={[1, 5]} />
+                <YAxis type="number" dataKey="satisfaction" name="Satisfaction Score" domain={[1, 10]} />
                 <Tooltip cursor={{ strokeDasharray: '3 3' }} />
                 <Scatter name="Correlation" data={correlationData} fill="#8884d8" />
               </ScatterChart>

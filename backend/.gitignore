@@ -6,9 +6,10 @@
 .env.*
 
 # ===============================
-# Database files
+# Database files (bundled ict_survey.db is tracked for Render)
 # ===============================
 database/*.db
+!database/ict_survey.db
 database/*.db-journal
 database/*.sqlite
 database/*.sqlite3
@@ -47,7 +48,10 @@ ENV/
 node_modules/
 frontend/node_modules/
 
-# ML artifacts
+# ML artifacts (bundled models tracked for Render)
 backend/ml_models/*.pkl
 backend/ml_models/*.json
-ml_models/training_state.json
+!ml_models/ict_ml_models_complete.pkl
+!ml_models/training_state.json
+!backend/ml_models/ict_ml_models_complete.pkl
+!backend/ml_models/training_state.json

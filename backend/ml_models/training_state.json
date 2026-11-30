@@ -1,0 +1,91 @@
+{
+  "last_training_data_count": 1008,
+  "current_data_count": 1052,
+  "new_entries_since_training": 0,
+  "last_training_time": "2026-11-29T12:43:38.893027",
+  "last_training_metrics": {
+    "satisfaction_classifier": {
+      "model_type": "XGBoost",
+      "training_accuracy": 0.9069478908188585,
+      "testing_accuracy": 0.7178217821782178,
+      "cv_mean": 0.7668650793650794,
+      "cv_std": 0.010117102209509508,
+      "feature_importance": {
+        "infrastructure_score": 0.3951106071472168,
+        "barrier_score": 0.0936005711555481,
+        "automation_encoded": 0.1733459085226059,
+        "college_encoded": 0.13579194247722626,
+        "awareness_level": 0.04667488858103752,
+        "weekly_visits": 0.05305841565132141,
+        "training_encoded": 0.06547162681818008,
+        "remote_encoded": 0.036946047097444534
+      },
+      "classes": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "efficiency_regressor": {
+      "model_type": "XGBoost",
+      "training_r2": 0.9009772872833504,
+      "testing_r2": 0.6294709640367525,
+      "training_rmse": 0.8285510263283304,
+      "testing_rmse": 1.5057705728683406,
+      "training_mae": 0.644031707359011,
+      "testing_mae": 1.1616880011558532,
+      "cv_mean": 0.6911069583414958,
+      "cv_std": 0.002109023257107994,
+      "feature_importance": {
+        "infrastructure_score": 0.5699130892753601,
+        "barrier_score": 0.06841845065355301,
+        "automation_encoded": 0.09183294326066971,
+        "awareness_level": 0.030972439795732498,
+        "hardware_quality": 0.04045088589191437,
+        "internet_speed": 0.03927161544561386,
+        "digital_collection": 0.04171023145318031,
+        "training_encoded": 0.11743026971817017
+      }
+    },
+    "college_clustering": {
+      "n_clusters": 3,
+      "n_colleges": 9,
+      "cluster_distribution": {
+        "0": 2,
+        "1": 4,
+        "2": 3
+      }
+    },
+    "roi_predictor": {
+      "roi_coefficient": 1.0,
+      "estimated_satisfaction_gain_per_point": 10.0
+    },
+    "enhanced_efficiency_predictor": {
+      "model_type": "Enhanced Ensemble",
+      "r2_score": 0.7315409011823707,
+      "rmse": 1.2817010681627738,
+      "mae": 1.0043821299812474,
+      "ensemble_size": 3,
+      "feature_count": 11,
+      "prediction_std_mean": 0.3068746934569072,
+      "confidence_interval_coverage": 0.95
+    },
+    "scenario_simulator": {
+      "model_type": "Scenario Impact Simulator",
+      "satisfaction_impact_r2": 0.45948902765417765,
+      "efficiency_impact_r2": 0.5104537402906629,
+      "scenario_count": 12096,
+      "feature_count": 6,
+      "cost_categories": 5
+    },
+    "recommendation_engine": {
+      "model_type": "AI Recommendation Engine",
+      "recommendation_accuracy": 0.36921222787619085,
+      "priority_r2": 0.9907824124407932,
+      "recommendation_categories": 6,
+      "training_samples": 2657,
+      "feature_count": 9
+    }
+  },
+  "total_training_count": 3
+}
