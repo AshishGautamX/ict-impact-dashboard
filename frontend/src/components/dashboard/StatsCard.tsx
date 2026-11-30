@@ -57,7 +57,10 @@ export function StatsCard({
       case 'currency':
         return `₹${val.toLocaleString('en-IN')}`;
       default:
-        return val.toFixed(1);
+        if (typeof value === 'number' && Number.isInteger(value)) {
+          return Math.round(val).toString();
+        }
+        return val.toFixed(2);
     }
   };
 

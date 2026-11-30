@@ -38,7 +38,7 @@ export function InfrastructureChart({ data }: InfrastructureChartProps) {
   const collegeData = COLLEGES.map((college) => {
     const collegeResponses = data.filter((r) => 
       r && 
-      r.collegeId === college.id && 
+      (r.collegeName === college.name || r.collegeId === college.id) && 
       r.infrastructure &&
       typeof r.infrastructure.hardwareQuality === 'number'
     );
@@ -57,10 +57,10 @@ export function InfrastructureChart({ data }: InfrastructureChartProps) {
       name: college.code,
       score: Number(avgScore.toFixed(2)),
       count: collegeResponses.length,
-      hardware: collegeResponses.reduce((sum, r) => sum + r.infrastructure.hardwareQuality, 0) / collegeResponses.length,
-      software: collegeResponses.reduce((sum, r) => sum + r.infrastructure.softwareAvailability, 0) / collegeResponses.length,
-      internet: collegeResponses.reduce((sum, r) => sum + r.infrastructure.internetSpeed, 0) / collegeResponses.length,
-      digital: collegeResponses.reduce((sum, r) => sum + r.infrastructure.digitalCollection, 0) / collegeResponses.length,
+      hardware: Number((collegeResponses.reduce((sum, r) => sum + r.infrastructure.hardwareQuality, 0) / collegeResponses.length).toFixed(2)),
+      software: Number((collegeResponses.reduce((sum, r) => sum + r.infrastructure.softwareAvailability, 0) / collegeResponses.length).toFixed(2)),
+      internet: Number((collegeResponses.reduce((sum, r) => sum + r.infrastructure.internetSpeed, 0) / collegeResponses.length).toFixed(2)),
+      digital: Number((collegeResponses.reduce((sum, r) => sum + r.infrastructure.digitalCollection, 0) / collegeResponses.length).toFixed(2)),
     };
   }).filter((d) => d !== null); // Remove null entries
 

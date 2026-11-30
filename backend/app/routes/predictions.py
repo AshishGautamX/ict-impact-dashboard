@@ -100,6 +100,19 @@ async def get_recommendations(
     try:
         from sqlalchemy import func as sqlfunc
 
+        id_to_name = {
+            '1': 'Patna Medical College (PMCH)',
+            '2': 'Darbhanga Medical College (DMCH)',
+            '3': 'Anugrah Narayan Magadh Medical College (ANMMC)',
+            '4': 'Nalanda Medical College (NMCH)',
+            '5': 'Shri Krishna Medical College (SKMCH)',
+            '6': 'Jawaharlal Nehru Medical College (JLNMCH)',
+            '7': 'Indira Gandhi Institute of Medical Sciences (IGIMS)',
+            '8': 'Vardhman Institute of Medical Sciences (VIMS)',
+            '9': 'Government Medical College Bettiah (GMCH)',
+        }
+        college_filter = id_to_name.get(str(college_id), college_id)
+
         # Fetch real aggregate data for this college from the database
         row = (
             db.query(
@@ -113,7 +126,7 @@ async def get_recommendations(
                 sqlfunc.avg(SurveyResponseDB.digital_collection).label("digital_collection"),
                 sqlfunc.avg(SurveyResponseDB.awareness_level).label("awareness_level"),
             )
-            .filter(SurveyResponseDB.college.contains(college_id))
+            .filter(SurveyResponseDB.college.contains(college_filter))
             .first()
         )
 

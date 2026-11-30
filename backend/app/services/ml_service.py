@@ -177,25 +177,27 @@ class MLService:
                     feature_values.append(automation_map.get(automation, 0))
             elif feature_name == 'college_encoded':
                 # Encode college
-                college_id = features.get('college_id', '1')
-                le_college = self.label_encoders.get('college')
+                college_id = str(features.get('college_id', '1'))
+                id_to_name = {
+                    '1': 'Patna Medical College (PMCH)',
+                    '2': 'Darbhanga Medical College (DMCH)',
+                    '3': 'Anugrah Narayan Magadh Medical College (ANMMC)',
+                    '4': 'Nalanda Medical College (NMCH)',
+                    '5': 'Shri Krishna Medical College (SKMCH)',
+                    '6': 'Jawaharlal Nehru Medical College (JLNMCH)',
+                    '7': 'Indira Gandhi Institute of Medical Sciences (IGIMS)',
+                    '8': 'Vardhman Institute of Medical Sciences (VIMS)',
+                    '9': 'Government Medical College Bettiah (GMCH)',
+                }
+                le_college = self.le_college or (self.label_encoders.get('college') if self.label_encoders else None)
+                college_name = id_to_name.get(college_id, college_id)
                 if le_college:
                     try:
-                        # Try to get college name from reference data
-                        college_list = self.reference_data.get('college_list', [])
-                        if college_list and str(college_id).isdigit():
-                            idx = int(college_id) - 1
-                            if 0 <= idx < len(college_list):
-                                college_name = college_list[idx]
-                                feature_values.append(le_college.transform([college_name])[0])
-                            else:
-                                feature_values.append(0)
-                        else:
-                            feature_values.append(int(college_id) if str(college_id).isdigit() else 0)
-                    except:
-                        feature_values.append(int(college_id) if str(college_id).isdigit() else 0)
+                        feature_values.append(int(le_college.transform([college_name])[0]))
+                    except Exception:
+                        feature_values.append(int(college_id) - 1 if college_id.isdigit() else 0)
                 else:
-                    feature_values.append(int(college_id) if str(college_id).isdigit() else 0)
+                    feature_values.append(int(college_id) - 1 if college_id.isdigit() else 0)
             elif feature_name == 'awareness_level':
                 feature_values.append(features.get('awareness_level', 3))
             elif feature_name == 'weekly_visits':

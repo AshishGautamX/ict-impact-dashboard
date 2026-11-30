@@ -107,6 +107,7 @@ export function Questionnaire({ onSuccess, mode = 'comprehensive' }: { onSuccess
       // Map form data to API format (keep camelCase since backend now supports it)
       const responseData = {
         college_id: data.collegeId,
+        college_name: college?.name,
         respondent: {
           type: data.respondent.type,
           name: data.respondent.name,

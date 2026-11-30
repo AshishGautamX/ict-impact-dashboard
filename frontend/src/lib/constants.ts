@@ -1,15 +1,15 @@
 import { College } from '@/types';
 
 export const COLLEGES: College[] = [
-  { id: '1', name: 'Darbhanga Medical College', code: 'DMC', district: 'Darbhanga' },
-  { id: '2', name: 'Indira Gandhi Institute of Medical Sciences', code: 'IGIMS', district: 'Patna' },
-  { id: '3', name: 'Patna Medical College and Hospital', code: 'PMCH', district: 'Patna' },
-  { id: '4', name: 'Nalanda Medical College and Hospital', code: 'NMCH', district: 'Patna' },
-  { id: '5', name: 'Jawaharlal Nehru Medical College', code: 'JNMC', district: 'Bhagalpur' },
-  { id: '6', name: 'Vardhman Institute of Medical Sciences', code: 'VIMS', district: 'Pawapuri' },
-  { id: '7', name: 'Anugrah Narayan Magadh Medical College', code: 'ANMMC', district: 'Gaya' },
-  { id: '8', name: 'Sri Krishna Medical College and Hospital', code: 'SKMCH', district: 'Muzaffarpur' },
-  { id: '9', name: 'Government Medical College', code: 'GMC', district: 'Bettiah' },
+  { id: '1', name: 'Patna Medical College (PMCH)', code: 'PMCH', district: 'Patna' },
+  { id: '7', name: 'Indira Gandhi Institute of Medical Sciences (IGIMS)', code: 'IGIMS', district: 'Patna' },
+  { id: '5', name: 'Shri Krishna Medical College (SKMCH)', code: 'SKMCH', district: 'Muzaffarpur' },
+  { id: '6', name: 'Jawaharlal Nehru Medical College (JLNMCH)', code: 'JLNMCH', district: 'Bhagalpur' },
+  { id: '2', name: 'Darbhanga Medical College (DMCH)', code: 'DMCH', district: 'Darbhanga' },
+  { id: '4', name: 'Nalanda Medical College (NMCH)', code: 'NMCH', district: 'Patna' },
+  { id: '3', name: 'Anugrah Narayan Magadh Medical College (ANMMC)', code: 'ANMMC', district: 'Gaya' },
+  { id: '8', name: 'Vardhman Institute of Medical Sciences (VIMS)', code: 'VIMS', district: 'Pawapuri' },
+  { id: '9', name: 'Government Medical College Bettiah (GMCH)', code: 'GMCH', district: 'Bettiah' },
 ];
 
 export const AUTOMATION_SYSTEMS = ['None', 'KOHA', 'SOUL', 'Other'] as const;
