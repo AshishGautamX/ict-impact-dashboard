@@ -20,6 +20,27 @@ app = FastAPI(
 async def startup_event():
     print("Starting application...")
     initialize_database()
+    try:
+        from app.services.ml_service import ml_service
+        if ml_service.satisfaction_classifier is None or ml_service.efficiency_regressor is None:
+            print("ML models unavailable or incompatible with runtime; training from database...")
+            import pandas as pd
+            from app.database import SessionLocal
+            from app.models.db_models import SurveyResponse
+            from app.services.training_service import training_service
+
+            db = SessionLocal()
+            try:
+                rows = db.query(SurveyResponse).all()
+                if len(rows) >= 100:
+                    df = pd.DataFrame([r.to_dict() for r in rows])
+                    res = training_service.train_models(df, force=True)
+                    if res.get("status") == "success":
+                        ml_service.load_models()
+            finally:
+                db.close()
+    except Exception as e:
+        print(f"ML startup check warning: {e}")
     print("Application started successfully!")
 
 # CORS configuration

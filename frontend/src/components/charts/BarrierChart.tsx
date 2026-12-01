@@ -87,7 +87,7 @@ export function BarrierChart({ data }: BarrierChartProps) {
           <BarChart data={barrierData} layout="vertical">
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis type="number" domain={[0, 5]} />
-            <YAxis dataKey="name" type="category" />
+            <YAxis dataKey="name" type="category" width={85} />
             <Tooltip />
             <Legend />
             <Bar dataKey="average" fill="#ef4444" name="Average Score" />

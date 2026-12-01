@@ -1,137 +1,109 @@
-from fastapi import APIRouter
-from app.services.data_service import data_service
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models.db_models import SurveyResponse as SurveyResponseDB
 import numpy as np
 
 router = APIRouter()
 
 
 @router.get("/infrastructure")
-async def get_infrastructure_analysis():
+async def get_infrastructure_analysis(db: Session = Depends(get_db)):
     """Get infrastructure analysis."""
-    responses = data_service.get_all_responses()
-    
+    responses = db.query(SurveyResponseDB).all()
+
     if not responses:
         return {'data': [], 'summary': {}}
-    
-    # Group by college
+
     college_data = {}
     for r in responses:
-        college_id = r.get('college_id')
-        if college_id not in college_data:
-            college_data[college_id] = []
-        
-        infra = r.get('infrastructure', {})
-        score = (
-            infra.get('hardware_quality', 0) +
-            infra.get('software_availability', 0) +
-            infra.get('internet_speed', 0) +
-            infra.get('digital_collection', 0)
-        ) / 4
-        college_data[college_id].append(score)
-    
-    # Calculate averages
+        college_name = r.college or 'Unknown'
+        college_data.setdefault(college_name, []).append(float(r.infrastructure_score or 0.0))
+
     analysis = []
-    for college_id, scores in college_data.items():
+    for college_name, scores in college_data.items():
         analysis.append({
-            'college_id': college_id,
-            'average_score': float(np.mean(scores)),
+            'college_id': college_name,
+            'average_score': round(float(np.mean(scores)), 2),
             'count': len(scores),
         })
-    
+
     return {'data': analysis, 'summary': {'total_colleges': len(analysis)}}
 
 
 @router.get("/satisfaction")
-async def get_satisfaction_analysis():
+async def get_satisfaction_analysis(db: Session = Depends(get_db)):
     """Get satisfaction analysis."""
-    responses = data_service.get_all_responses()
-    
+    responses = db.query(SurveyResponseDB).all()
+
     if not responses:
         return {'data': [], 'summary': {}}
-    
-    satisfaction_scores = [
-        r.get('service_quality', {}).get('overall_satisfaction', 0)
-        for r in responses
-    ]
-    
+
+    satisfaction_scores = [float(r.overall_satisfaction or 0.0) for r in responses]
+
     return {
         'data': satisfaction_scores,
         'summary': {
-            'mean': float(np.mean(satisfaction_scores)),
-            'median': float(np.median(satisfaction_scores)),
-            'std': float(np.std(satisfaction_scores)),
+            'mean': round(float(np.mean(satisfaction_scores)), 2),
+            'median': round(float(np.median(satisfaction_scores)), 2),
+            'std': round(float(np.std(satisfaction_scores)), 2),
         }
     }
 
 
 @router.get("/barriers")
-async def get_barrier_analysis():
+async def get_barrier_analysis(db: Session = Depends(get_db)):
     """Get barrier analysis."""
-    responses = data_service.get_all_responses()
-    
+    responses = db.query(SurveyResponseDB).all()
+
     if not responses:
         return {'data': [], 'summary': {}}
-    
+
     barriers = {
-        'financial': [],
-        'technical': [],
-        'training': [],
-        'policy': [],
+        'financial': [float(r.financial_barrier or 0.0) for r in responses],
+        'technical': [float(r.technical_barrier or 0.0) for r in responses],
+        'training': [float(r.training_barrier or 0.0) for r in responses],
+        'policy': [float(r.policy_barrier or 0.0) for r in responses],
     }
-    
-    for r in responses:
-        b = r.get('barriers', {})
-        barriers['financial'].append(b.get('financial_barrier', 0))
-        barriers['technical'].append(b.get('technical_barrier', 0))
-        barriers['training'].append(b.get('training_barrier', 0))
-        barriers['policy'].append(b.get('policy_barrier', 0))
-    
+
     summary = {}
     for key, values in barriers.items():
         summary[key] = {
-            'mean': float(np.mean(values)),
-            'max': float(np.max(values)),
+            'mean': round(float(np.mean(values)), 2),
+            'max': round(float(np.max(values)), 2),
             'critical_count': sum(1 for v in values if v >= 4),
         }
-    
+
     return {'data': barriers, 'summary': summary}
 
 
 @router.get("/correlation")
-async def get_correlation_matrix():
-    """Get correlation matrix."""
-    responses = data_service.get_all_responses()
-    
-    if not responses:
-        # Return identity matrix if no data
+async def get_correlation_matrix(db: Session = Depends(get_db)):
+    """Get correlation matrix from database responses."""
+    responses = db.query(SurveyResponseDB).all()
+
+    if len(responses) <= 1:
         return [[1.0] * 10 for _ in range(10)]
-    
-    # Extract features
-    features = []
-    for r in responses:
-        infra = r.get('infrastructure', {})
-        service = r.get('service_quality', {})
-        barriers = r.get('barriers', {})
-        
-        features.append([
-            infra.get('hardware_quality', 0),
-            infra.get('software_availability', 0),
-            infra.get('internet_speed', 0),
-            infra.get('digital_collection', 0),
-            service.get('overall_satisfaction', 0),
-            service.get('service_efficiency', 0),
-            barriers.get('financial_barrier', 0),
-            barriers.get('technical_barrier', 0),
-            barriers.get('training_barrier', 0),
-            barriers.get('policy_barrier', 0),
-        ])
-    
-    # Calculate correlation matrix
-    if len(features) > 1:
-        matrix = np.corrcoef(np.array(features).T)
-        return matrix.tolist()
-    else:
-        return [[1.0] * 10 for _ in range(10)]
+
+    features = [
+        [
+            float(r.hardware_quality or 0.0),
+            float(r.software_availability or 0.0),
+            float(r.internet_speed or 0.0),
+            float(r.digital_collection or 0.0),
+            float(r.overall_satisfaction or 0.0),
+            float(r.service_efficiency or 0.0),
+            float(r.financial_barrier or 0.0),
+            float(r.technical_barrier or 0.0),
+            float(r.training_barrier or 0.0),
+            float(r.policy_barrier or 0.0),
+        ]
+        for r in responses
+    ]
+
+    matrix = np.corrcoef(np.array(features, dtype=float).T)
+    matrix = np.nan_to_num(matrix, nan=0.0)
+    return np.round(matrix, 4).tolist()
 
 
 @router.get("/hypothesis-tests")
